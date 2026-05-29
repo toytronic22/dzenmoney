@@ -100,7 +100,11 @@
                          PlaceholderText="Спроси про свои финансы..."
                          Background="Transparent" BorderThickness="0"
                          FontSize="14" VerticalAlignment="Center"
-                         AcceptsReturn="False"/>
+                         AcceptsReturn="False">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Return" Command="{Binding SendCommand}"/>
+                    </TextBox.KeyBindings>
+                </TextBox>
                 <Button Grid.Column="1" Classes="BtnBlue"
                         Command="{Binding SendCommand}"
                         IsEnabled="{Binding !IsSending}"

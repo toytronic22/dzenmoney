@@ -15,9 +15,7 @@ public partial class TransactionsView : UserControl
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is TransactionsViewModel vm)
-        {
             vm.Import.PickFilePath = PickCsvFileAsync;
-        }
     }
 
     private async Task<string?> PickCsvFileAsync()
@@ -36,6 +34,9 @@ public partial class TransactionsView : UserControl
             ]
         });
 
-        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+        if (files.Count == 0) return null;
+
+        // TryGetLocalPath() can return null on macOS — use Uri.LocalPath as fallback
+        return files[0].TryGetLocalPath() ?? files[0].Path.LocalPath;
     }
 }

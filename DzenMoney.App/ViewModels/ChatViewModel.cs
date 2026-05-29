@@ -80,7 +80,10 @@ public partial class ChatViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Messages.Add(new ChatMessage($"❌ Ошибка: {ex.Message}", false));
+            var msg = ex.Message.Contains("429") || ex.Message.Contains("quota")
+                ? "❌ Квота OpenAI исчерпана. Пополни баланс на platform.openai.com/account/billing"
+                : $"❌ Ошибка: {ex.Message}";
+            Messages.Add(new ChatMessage(msg, false));
         }
         finally
         {
