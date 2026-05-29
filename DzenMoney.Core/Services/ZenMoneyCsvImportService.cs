@@ -31,12 +31,17 @@ public class ZenMoneyCsvImportService : IReportImportService
             var cols = ParseCsvLine(lines[i], delimiter);
             if (cols.Length == 0) continue;
 
-            // Pad short rows to match header count
             if (cols.Length < headers.Length)
                 cols = [.. cols, .. Enumerable.Repeat(string.Empty, headers.Length - cols.Length)];
 
-            var row = Enumerable.Range(0, headers.Length)
-                .ToDictionary(j => headers[j].Trim().ToLower(), j => cols[j].Trim(), StringComparer.OrdinalIgnoreCase);
+            // Skip duplicate keys — take first occurrence (safe for ZenMoney export format)
+            var row = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            for (var j = 0; j < headers.Length; j++)
+            {
+                var key = headers[j].Trim();
+                if (!string.IsNullOrWhiteSpace(key) && !row.ContainsKey(key))
+                    row[key] = j < cols.Length ? cols[j].Trim() : string.Empty;
+            }
 
             var transaction = ParseRow(row);
             if (transaction != null)

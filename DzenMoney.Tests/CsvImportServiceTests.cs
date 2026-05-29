@@ -86,7 +86,7 @@ public class CsvImportServiceTests
     [Fact]
     public async Task ImportAsync_RealZenMoneyFormat_WithSemicolon_Works()
     {
-        // Real ZenMoney Russian CSV export format
+        // Real ZenMoney Russian CSV — has duplicate "Валюта" columns
         var csv = "Дата;Расход;Валюта расхода;Приход;Валюта прихода;Комментарий;Категория;Счёт\n" +
                   "01.05.2026;1 250,00;RUB;0,00;RUB;Продукты;Еда;Т-Банк *4521\n" +
                   "02.05.2026;0,00;RUB;85 000,00;RUB;Зарплата;Зарплата;Т-Банк *4521\n" +
@@ -103,6 +103,28 @@ public class CsvImportServiceTests
             Assert.Contains(transactions, t => t.Amount == 1250m && t.Category == TransactionCategory.Food);
             Assert.Contains(transactions, t => t.Amount == 85000m && t.IsIncome);
             Assert.Contains(transactions, t => t.Amount == 350m && t.Category == TransactionCategory.Transport);
+        }
+        finally
+        {
+            File.Delete(tmpFile);
+        }
+    }
+
+    [Fact]
+    public async Task ImportAsync_DuplicateHeaders_DoesNotThrow()
+    {
+        // ZenMoney can export CSVs with duplicate column names
+        var csv = "Дата;Расход;Валюта;Приход;Валюта;Комментарий;Категория;Счёт\n" +
+                  "01.05.2026;500,00;RUB;0,00;RUB;Кофе;Еда;Т-Банк";
+
+        var tmpFile = Path.GetTempFileName() + ".csv";
+        await File.WriteAllTextAsync(tmpFile, csv);
+
+        try
+        {
+            var transactions = await _service.ImportAsync(tmpFile);
+            Assert.Single(transactions);
+            Assert.Equal(500m, transactions[0].Amount);
         }
         finally
         {
