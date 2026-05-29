@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DzenMoney.App.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+        x:Class="DzenMoney.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Дзен-мани"
+        MinWidth="900" MinHeight="600"
+        Width="1100" Height="720"
+        Background="#F2F2F7">
+
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#1C1C1E">
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Margin="24,32,0,40">
+                    <TextBlock Text="💸" FontSize="36"/>
+                    <TextBlock Text="Дзен-мани" FontSize="18" FontWeight="SemiBold"
+                               Foreground="White" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Nav -->
+                <StackPanel DockPanel.Dock="Top">
+                    <Button Command="{Binding NavigateDashboardCommand}"
+                            Classes="NavBtn" Classes.active="{Binding NavDashboard}">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <TextBlock Text="📊" FontSize="18" VerticalAlignment="Center"/>
+                            <TextBlock Text="Дашборд" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding NavigateTransactionsCommand}"
+                            Classes="NavBtn" Classes.active="{Binding NavTransactions}">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <TextBlock Text="💳" FontSize="18" VerticalAlignment="Center"/>
+                            <TextBlock Text="Транзакции" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding NavigateChatCommand}"
+                            Classes="NavBtn" Classes.active="{Binding NavChat}">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <TextBlock Text="🤖" FontSize="18" VerticalAlignment="Center"/>
+                            <TextBlock Text="AI Чат" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding NavigateSettingsCommand}"
+                            Classes="NavBtn" Classes.active="{Binding NavSettings}">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <TextBlock Text="⚙️" FontSize="18" VerticalAlignment="Center"/>
+                            <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content area -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}"/>
+
+    </Grid>
+</Window>

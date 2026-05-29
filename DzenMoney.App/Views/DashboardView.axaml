@@ -1,0 +1,153 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DzenMoney.App.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="DzenMoney.App.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             Background="#F2F2F7">
+
+    <UserControl.Styles>
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="BoxShadow" Value="0 2 12 0 #10000000"/>
+        </Style>
+        <Style Selector="TextBlock.Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#8E8E93"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+        <Style Selector="TextBlock.Amount">
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel Margin="32,28" Spacing="20" IsVisible="{Binding !IsLoading}">
+
+            <!-- Header -->
+            <TextBlock Text="{Binding MonthLabel, StringFormat='Обзор за {0}'}"
+                       FontSize="24" FontWeight="Bold" Foreground="#1C1C1E"/>
+
+            <!-- Summary cards -->
+            <Grid ColumnDefinitions="*,*,*">
+                <Border Grid.Column="0" Classes="Card" Margin="0,0,12,0">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="💰 Доходы" Classes="Label"/>
+                        <TextBlock Text="{Binding TotalIncome, StringFormat={}{0:N0} ₽}"
+                                   Classes="Amount" Foreground="#34C759"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="Card" Margin="0,0,12,0">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="💸 Расходы" Classes="Label"/>
+                        <TextBlock Text="{Binding TotalExpenses, StringFormat={}{0:N0} ₽}"
+                                   Classes="Amount" Foreground="#FF3B30"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="Card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="📈 Баланс" Classes="Label"/>
+                        <TextBlock Text="{Binding Balance, StringFormat={}{0:N0} ₽}"
+                                   Classes="Amount" Foreground="#007AFF"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Accounts + Categories -->
+            <Grid ColumnDefinitions="*,*">
+                <Border Grid.Column="0" Classes="Card" Margin="0,0,12,0">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="🏦 Счета" FontSize="16" FontWeight="SemiBold" Foreground="#1C1C1E"/>
+                        <ItemsControl ItemsSource="{Binding Accounts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="0,8" BorderBrush="#F2F2F7" BorderThickness="0,0,0,1">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Column="0" Text="{Binding Title}"
+                                                       FontSize="14" Foreground="#3C3C43" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Balance, StringFormat={}{0:N0} ₽}"
+                                                       FontSize="14" FontWeight="SemiBold" Foreground="#1C1C1E"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="Card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="📊 Категории расходов" FontSize="16" FontWeight="SemiBold" Foreground="#1C1C1E"/>
+                        <ItemsControl ItemsSource="{Binding Categories}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,10" Spacing="4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{Binding Emoji}" FontSize="16"/>
+                                                <TextBlock Text="{Binding Label}" FontSize="13"
+                                                           Foreground="#3C3C43" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Amount, StringFormat={}{0:N0} ₽}"
+                                                       FontSize="13" FontWeight="SemiBold" Foreground="#1C1C1E"/>
+                                        </Grid>
+                                        <Border Height="4" CornerRadius="2" Background="#F2F2F7">
+                                            <Border HorizontalAlignment="Left" Height="4" CornerRadius="2"
+                                                    Background="#007AFF"
+                                                    Width="{Binding Amount, Converter={x:Static vm:AmountToWidthConverter.Instance}}"/>
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent transactions -->
+            <Border Classes="Card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Последние операции" FontSize="16"
+                               FontWeight="SemiBold" Foreground="#1C1C1E"/>
+                    <ItemsControl ItemsSource="{Binding RecentTransactions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="0,10" BorderBrush="#F2F2F7" BorderThickness="0,0,0,1">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="20"
+                                                Background="#F2F2F7" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding CategoryEmoji}" FontSize="20"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                            <TextBlock Text="{Binding Comment}" FontSize="14"
+                                                       FontWeight="Medium" Foreground="#1C1C1E"/>
+                                            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM HH:mm}}"
+                                                       FontSize="12" Foreground="#8E8E93"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                                                   FontSize="15" FontWeight="SemiBold"
+                                                   Text="{Binding DisplayAmount}"
+                                                   Foreground="{Binding IsIncome,
+                                                       Converter={x:Static vm:ColorConverter.Instance}}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

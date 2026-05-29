@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DzenMoney.App.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="DzenMoney.App.Views.ChatView"
+             x:DataType="vm:ChatViewModel"
+             x:Name="ChatRoot"
+             Background="#F2F2F7">
+
+    <UserControl.Styles>
+        <Style Selector="Border.UserBubble">
+            <Setter Property="Background" Value="#007AFF"/>
+            <Setter Property="CornerRadius" Value="18,18,4,18"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="MaxWidth" Value="420"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="60,4,0,4"/>
+        </Style>
+        <Style Selector="Border.BotBubble">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="18,18,18,4"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="MaxWidth" Value="460"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0,4,60,4"/>
+            <Setter Property="BoxShadow" Value="0 1 6 0 #10000000"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="32,28">
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="AI Чат" FontSize="24"
+                   FontWeight="Bold" Foreground="#1C1C1E" Margin="0,0,0,16"/>
+
+        <!-- Messages -->
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Messages}" Margin="0,0,0,8">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChatMessage">
+                        <Grid Margin="0,2">
+                            <Border Classes="BotBubble" IsVisible="{Binding IsBot}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="🤖 Ассистент" FontSize="11"
+                                               Foreground="#8E8E93" FontWeight="Medium"/>
+                                    <TextBlock Text="{Binding Text}" FontSize="14"
+                                               Foreground="#1C1C1E" TextWrapping="Wrap"
+                                               LineHeight="20"/>
+                                    <TextBlock Text="{Binding Time}" FontSize="11"
+                                               Foreground="#C7C7CC" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Classes="UserBubble" IsVisible="{Binding IsUser}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{Binding Text}" FontSize="14"
+                                               Foreground="White" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Time}" FontSize="11"
+                                               Foreground="#FFFFFFAA" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Quick questions — кнопки через code-behind (ListBox.SelectionChanged) -->
+        <ScrollViewer Grid.Row="2"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      IsVisible="{Binding IsConfigured}"
+                      Margin="0,8,0,8">
+            <ItemsControl x:Name="SuggestionsPanel"
+                          ItemsSource="{Binding SuggestedQuestions}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <!-- Кнопка через code-behind чтобы избежать проблем с compiled bindings -->
+                        <Button Classes="BtnChip" Tag="{Binding}"
+                                Click="OnSuggestionClicked">
+                            <TextBlock Text="{Binding}"/>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Input -->
+        <Border Grid.Row="3" Background="White" CornerRadius="16"
+                BoxShadow="0 2 12 0 #10000000" Padding="16,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBox Grid.Column="0"
+                         Text="{Binding InputText}"
+                         PlaceholderText="Спроси про свои финансы..."
+                         Background="Transparent" BorderThickness="0"
+                         FontSize="14" VerticalAlignment="Center"
+                         AcceptsReturn="False"/>
+                <Button Grid.Column="1" Classes="BtnBlue"
+                        Command="{Binding SendCommand}"
+                        IsEnabled="{Binding !IsSending}"
+                        CornerRadius="12" Padding="20,10"
+                        FontSize="14" FontWeight="SemiBold"
+                        Margin="12,0,0,0">
+                    <Panel>
+                        <TextBlock Text="Отправить" IsVisible="{Binding !IsSending}"/>
+                        <TextBlock Text="⏳" IsVisible="{Binding IsSending}"
+                                   HorizontalAlignment="Center"/>
+                    </Panel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

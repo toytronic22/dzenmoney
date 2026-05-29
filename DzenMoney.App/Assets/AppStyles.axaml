@@ -1,0 +1,110 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Blue button (primary action) -->
+    <Style Selector="Button.BtnBlue">
+        <Setter Property="Background" Value="#007AFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.BtnBlue /template/ ContentPresenter">
+        <Setter Property="Background" Value="#007AFF"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.BtnBlue:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#0066DD"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.BtnBlue:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#0052B3"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.BtnBlue:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="#A8C8F8"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- Secondary button (gray bg, blue text) -->
+    <Style Selector="Button.BtnSecondary">
+        <Setter Property="Background" Value="#F2F2F7"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.BtnSecondary /template/ ContentPresenter">
+        <Setter Property="Background" Value="#F2F2F7"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+    <Style Selector="Button.BtnSecondary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#E5E5EA"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+    <Style Selector="Button.BtnSecondary:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#D8D8DF"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+
+    <!-- Nav button (dark sidebar) -->
+    <Style Selector="Button.NavBtn">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#8E8E93"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="24,13"/>
+        <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.NavBtn /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#8E8E93"/>
+    </Style>
+    <Style Selector="Button.NavBtn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#2C2C2E"/>
+        <Setter Property="Foreground" Value="#EBEBF0"/>
+    </Style>
+    <Style Selector="Button.NavBtn:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#3A3A3C"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.NavBtn.active /template/ ContentPresenter">
+        <Setter Property="Background" Value="#2C2C2E"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style Selector="Button.NavBtn.active:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#3A3A3C"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- Chip button (chat quick questions) -->
+    <Style Selector="Button.BtnChip">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+        <Setter Property="BorderBrush" Value="#D1D1D6"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+    <Style Selector="Button.BtnChip /template/ ContentPresenter">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+    <Style Selector="Button.BtnChip:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#F0F4FF"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+    <Style Selector="Button.BtnChip:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#E0ECFF"/>
+        <Setter Property="Foreground" Value="#007AFF"/>
+    </Style>
+
+</Styles>
+

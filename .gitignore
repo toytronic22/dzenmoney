@@ -1,0 +1,11 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+# Local dev memory files (may contain secrets)
+PROJECT_MEMORY.md
+.env
+*.local.json
+run-dev.local.sh
+run-dev.sh
